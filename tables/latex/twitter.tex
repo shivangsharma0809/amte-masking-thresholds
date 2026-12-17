@@ -1,6 +1,6 @@
 \begin{table}[htbp]\centering\small
 \caption{Twitter token masking. Mean over 3 masking seeds and 5 CV folds. Exposure is the fraction of identifier-like tokens left verbatim (RND-MATCH leaves all of them, exposure 1).}\label{tab:twitter}
-\begin{tabular}{r|cccc|ccc}\toprule
+\setlength{\tabcolsep}{5pt}\begin{tabular}{r|cccc|ccc}\toprule
 & \multicolumn{4}{c|}{Weighted F1} & \multicolumn{3}{c}{Identifier exposure}\\
 $\theta$ & ALL-RCR & RND-MATCH & PII-RCR & PII-GEN & ALL-RCR & PII-RCR & PII-GEN\\\midrule
 0.05 & 0.784 & 0.792 & 0.793 & 0.793 & 0.950 & 0.950 & 0.950\\
