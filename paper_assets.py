@@ -8,7 +8,9 @@ FS=8 if FIGW>=6 else 6.5
 plt.rcParams.update({"font.size":FS,"font.family":"serif","font.serif":["Liberation Serif","DejaVu Serif"],"axes.titlesize":FS+0.5,"axes.labelsize":FS,"legend.fontsize":FS-0.5,"xtick.labelsize":FS-0.5,"ytick.labelsize":FS-0.5})
 x=np.array(GRID); pct=x
 col={"GEN":"#3A7CA5","KANON":"#2E8B57","PERT":"#E08E2B","RCR":"#C8452F"}; mk={"GEN":"o","KANON":"s","PERT":"^","RCR":"D"}
-QIREM={"A":0.794,"B":0.712,"H":0.818}
+_R=pd.read_csv("results/reference_scores.csv").set_index("dataset")   # written by reference_scores.py
+QIREM={k:round(float(_R.loc[d,"qis_removed_f1"]),3) for k,d in (("A","adult_A"),("B","adult_B"),("H","heart"))}
+MAJ_TW=round(float(_R.loc["twitter","majority_f1"]),3)
 def load(f):
     d=pd.read_csv(f"results/{f}.csv"); base=d[d.technique=="EXACT"].iloc[0]; d=d[d.technique!="EXACT"]; return d,base
 D={"A":load("adult_sweep"),"B":load("adult_r2_sweep"),"H":load("heart_sweep")}
@@ -46,7 +48,7 @@ for arm in lab:
     g=t[t.arm==arm].groupby("theta"); m=g.f1.mean(); s=g.f1.std(); e=g.exposure.mean()
     ax[0].errorbar(pct,m.values,yerr=s.values,color=tc[arm],marker=tm[arm],ms=2.5,lw=1,elinewidth=.6,capsize=1,label=lab[arm])
     if arm!="RND_MATCH": ax[1].plot(e.values,m.values,color=tc[arm],marker=tm[arm],ms=2.5,lw=1,label=lab[arm])  # RND-MATCH has exposure 1 at every level
-for a in ax: a.axhline(0.483,color="k",ls=":",lw=.8,label="Majority floor"); a.set_ylabel("Weighted F1"); a.grid(alpha=.3); a.set_ylim(0.4,0.85)
+for a in ax: a.axhline(MAJ_TW,color="k",ls=":",lw=.8,label="Majority floor"); a.set_ylabel("Weighted F1"); a.grid(alpha=.3); a.set_ylim(0.4,0.85)
 ax[0].set_xlabel("Masking intensity θ"); ax[1].set_xlabel("Identifier exposure")
 ax[0].legend(loc="lower left",frameon=True,framealpha=.9); plt.tight_layout(); plt.savefig(f"{FIGDIR}/fig_twitter.png",dpi=300); plt.close()
 # ---------- tables
@@ -89,4 +91,4 @@ L=["\\begin{table}[t]\\centering\\small","\\caption{Best weighted F1 at linkage 
 for (ds,rm),g in P.groupby(["dataset","Rmax"],sort=False):
     v={r.technique:r.best_f1 for r in g.itertuples()}; f=lambda z:"\u2014" if pd.isna(z) else f"{z:.3f}"
     L.append(f"{mp[ds]} & {rm:.2f} & "+" & ".join(f(v.get(t,np.nan)) for t in ["GEN","KANON","PERT","RCR"])+f" & {g.baseline.iloc[0]:.3f}\\\\")
-L+=["\\bottomrule\\end{tabular}\\end{table}"]; open("tables/latex/pareto.tex","w").write("\n".join(L))
+L+=["\\bottomrule\\end{tabular}\\end{table}"]; open("tables/latex/pareto_paper.tex","w").write("\n".join(L))
