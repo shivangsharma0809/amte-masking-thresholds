@@ -3,7 +3,7 @@ for _d in ("figures","tables","tables/latex"): os.makedirs(_d, exist_ok=True)
 import pandas as pd, numpy as np
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 from amte import GRID
-FIGW=float(os.environ.get("AMTE_FIGW","6.5")); FIGDIR=os.environ.get("AMTE_FIGDIR","figures"); os.makedirs(FIGDIR,exist_ok=True)
+FIGW=float(os.environ.get("AMTE_FIGW","6.5")); ASP2=0.35 if FIGW<6 else 0.40; FIGDIR=os.environ.get("AMTE_FIGDIR","figures"); os.makedirs(FIGDIR,exist_ok=True)
 FS=8 if FIGW>=6 else 6.5
 plt.rcParams.update({"font.size":FS,"font.family":"serif","font.serif":["Liberation Serif","DejaVu Serif"],"axes.titlesize":FS+0.5,"axes.labelsize":FS,"legend.fontsize":FS-0.5,"xtick.labelsize":FS-0.5,"ytick.labelsize":FS-0.5})
 x=np.array(GRID); pct=x
@@ -28,7 +28,7 @@ for a,k in zip(ax,"ABH"):
 ax[0].set_ylabel("Weighted F1"); h,l=ax[0].get_legend_handles_labels(); ax[0].legend(h,l,loc="lower left",ncol=1,frameon=True,framealpha=.9)
 plt.tight_layout(); plt.savefig(f"{FIGDIR}/fig_utility.png",dpi=300); plt.close()
 # Figure: risk vs utility
-fig,ax=plt.subplots(1,3,figsize=(FIGW,FIGW*0.40),sharey=True)
+fig,ax=plt.subplots(1,3,figsize=(FIGW,FIGW*ASP2),sharey=True)
 for a,k in zip(ax,"ABH"):
     d,base=D[k]; g=d.groupby(["technique","theta"])[["f1","risk"]].mean().reset_index()
     for t in ["GEN","KANON","PERT","RCR"]:
@@ -41,7 +41,7 @@ plt.tight_layout(); plt.savefig(f"{FIGDIR}/fig_frontier.png",dpi=300); plt.close
 t=pd.read_csv("results/twitter_sweep.csv"); base=t[t.arm=="NONE"].iloc[0]; t=t[t.arm!="NONE"]
 if os.path.exists("results/twitter_control_sweep.csv"): t=pd.concat([t,pd.read_csv("results/twitter_control_sweep.csv")],ignore_index=True)
 lab={"ALL_RCR":"ALL-RCR","RND_MATCH":"RND-MATCH (control)","PII_RCR":"PII-RCR","PII_GEN":"PII-GEN"}; tc={"ALL_RCR":"#C8452F","RND_MATCH":"#7A5195","PII_RCR":"#3A7CA5","PII_GEN":"#2E8B57"}; tm={"ALL_RCR":"D","RND_MATCH":"v","PII_RCR":"o","PII_GEN":"s"}
-fig,ax=plt.subplots(1,2,figsize=(FIGW,FIGW*0.40))
+fig,ax=plt.subplots(1,2,figsize=(FIGW,FIGW*(0.30 if FIGW<6 else 0.40)))
 for arm in lab:
     g=t[t.arm==arm].groupby("theta"); m=g.f1.mean(); s=g.f1.std(); e=g.exposure.mean()
     ax[0].errorbar(pct,m.values,yerr=s.values,color=tc[arm],marker=tm[arm],ms=2.5,lw=1,elinewidth=.6,capsize=1,label=lab[arm])

@@ -13,6 +13,7 @@ AMTE sweeps masking intensity from 5% to 95% (19 levels) across four techniques 
 | `run_twitter.py` | Twitter airline sentiment token-masking sweep (3 seeds) |
 | `run_twitter_control.py`, `run_twitter_lib.py` | Matched-count control arm RND-MATCH (same number of masked tokens as PII-RCR, chosen among non-identifier tokens) and shared helpers |
 | `reference_scores.py` | Reference scores of Table 2: F1 with all QIs removed and the majority-class floor |
+| `supf_robustness.py` | Robustness check of the sup-F test with a heteroskedastic null built from each level's fold SD |
 | `analysis.py`, `paper_assets.py`, `make_tables.py` | Change-point test, risk-constrained tables, figures |
 | `seed_check.py` | Five-seed robustness check on Adult |
 | `results/*.csv` | Raw per-level results. `adult_sweep.csv` and `adult_r2_sweep.csv` hold masking seed 0 (used for the main tables); `*_5seeds.csv` hold seeds 0-4 for RCR and PERT (GEN and KANON are deterministic) |
@@ -20,7 +21,7 @@ AMTE sweeps masking intensity from 5% to 95% (19 levels) across four techniques 
 
 ## Data (not included; download into a `data/` folder)
 - `data/adult-all.csv`: UCI Adult, 48,842 rows, no header. https://archive.ics.uci.edu/ml/datasets/adult
-- `data/heart.csv`: Cleveland heart disease, 303 rows (302 unique): `dataset.csv` from https://github.com/kb22/Heart-Disease-Prediction
+- `data/heart.csv`: Cleveland heart disease, 303 rows (302 unique): `dataset.csv` from https://github.com/kb22/Heart-Disease-Prediction. In this re-encoded copy `target` = 1 means no disease (reversed relative to UCI), and missing values appear as `ca` = 4 and `thal` = 0; the scripts use the file as is.
 
 SHA-256 of the files used: adult-all.csv `21e0ea2f925a00338929a8c86c27354c72ac1c79819bcca81c7d91c3d64218c2`, heart.csv `e31e52eb5ee890c1a11a3baef3df95e8174718d5b94b0a8b77665ec3c07328ff`, Tweets.csv `ea94b23f41892b290dec3330bb8cf9cb6b8bc669eaae5f3a84c40f7b0de8f15e`.
 - `data/Tweets.csv`: Twitter US Airline Sentiment (Crowdflower). https://www.kaggle.com/crowdflower/twitter-airline-sentiment
@@ -40,6 +41,7 @@ python analysis.py                       # change-point and risk-budget tables; 
 python paper_assets.py                   # paper figures and Tables 3-5
 python make_tables.py                    # thesis tables
 python seed_check.py                     # five-seed summary
+python supf_robustness.py                # sup-F robustness check (tables/supf_robustness.csv)
 ```
 Each sweep script takes a time budget in seconds and resumes where it stopped (levels already in the results CSV are skipped). Versions used: Python 3.12.3, NumPy 2.5.4, pandas 3.0.6, scikit-learn 1.9.1, SciPy 1.18.1, Matplotlib 3.11.2. The main sweeps took about 64 minutes on one CPU core; the five-seed check about 2.8 hours more.
 
