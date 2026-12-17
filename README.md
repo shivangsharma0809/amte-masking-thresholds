@@ -37,13 +37,13 @@ python run_twitter.py 250
 python run_twitter_control.py 250
 python run_adult.py 250 --five-seeds     # optional five-seed check, about 78 min
 python run_adult2.py 250 --five-seeds    # optional five-seed check, about 89 min
-python reference_scores.py               # Table 2 reference scores
-python analysis.py                       # change-point and risk-budget tables; run before paper_assets.py
-python paper_assets.py                   # paper figures and LaTeX tables (change-point, risk budget)
-python make_tables.py                    # thesis tables
-python seed_check.py                     # five-seed summary
+python reference_scores.py               # reference scores (QIs removed, majority floor)
+python analysis.py                       # change-point and risk-budget tables
 python supf_robustness.py                # sup-F robustness check (tables/supf_robustness.csv)
-python knee_window_sensitivity.py       # knot-window sensitivity (tables/knee_window.csv)
+python knee_window_sensitivity.py        # knot-window sensitivity (tables/knee_window.csv)
+python seed_check.py                     # five-seed summary (tables/seed_summary_*.csv)
+python paper_assets.py                   # paper figures and paper LaTeX tables (cp.tex, sens.tex, pareto_paper.tex)
+python make_tables.py                    # all thesis result tables (tables/latex/*.tex); run last
 ```
 Each sweep script takes a time budget in seconds and resumes where it stopped (levels already in the results CSV are skipped). Versions used: Python 3.12.3, NumPy 2.5.4, pandas 3.0.6, scikit-learn 1.9.1, SciPy 1.18.1, Matplotlib 3.11.2. The main sweeps took about 64 minutes on one CPU core; the five-seed check about 2.8 hours more.
 
