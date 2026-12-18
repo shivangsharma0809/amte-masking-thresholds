@@ -1,6 +1,6 @@
 # AMTE: Automated Masking Threshold Explorer
 
-Code and results for the paper **"Utility-Privacy Trade-Offs of Data Masking: Comparing Four Techniques on a Common Linkage-Risk Axis With Knee Detection"** (Shivang Sharma; JECRC University, Jaipur).
+Code and results for the paper **"Utility–Privacy Trade-Offs of Data Masking: Comparing Four Techniques on a Common Linkage-Risk Axis With Knee Detection"** (Shivang Sharma; JECRC University, Jaipur).
 
 AMTE sweeps masking intensity from 5% to 95% (19 levels) across four techniques (random replacement RCR, generalization GEN, Laplace perturbation PERT, Mondrian k-anonymity KANON), measures utility (5-fold cross-validated weighted F1) and privacy (nearest-neighbor linkage-attack risk), tests utility curves for knees (sup-F), and selects configurations under a risk budget.
 
@@ -53,7 +53,7 @@ Each sweep script takes a time budget in seconds and resumes where it stopped (l
 ## Notes
 - The main Adult tables use masking seed 0; all levels of RCR and PERT were also run with seeds 0-4, and `seed_check.py` summarizes them (seed SD at most 0.003 in F1 and 0.018 in risk).
 - PERT is plain Laplace noise and carries no differential-privacy guarantee.
-- Generative AI (Claude, Anthropic) was used to write and run the experimental code, carry out the statistical analysis and draft the manuscript text; the author reviewed the code, results and text and is responsible for the content. See the paper's Declarations.
+- Generative AI (Claude, Anthropic) was used to write and run the experimental code, carry out the statistical analysis and draft the manuscript text. The author chose the research questions, datasets and QI sets, approved the experimental design, ran parts of the code, checked the reported numbers against the result files and the references against their sources, reviewed the interpretation and conclusions, edited the text and is fully responsible for the content. See the paper's Declarations.
 
 ## License
 MIT (see `LICENSE`).
