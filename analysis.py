@@ -1,7 +1,8 @@
+"""Change-point (sup-F) analysis of every utility curve and the risk-constrained (Pareto) table.
+Writes tables/changepoint.csv and tables/pareto.csv; figures are made by paper_assets.py."""
 import os
-for _d in ("figures","tables","tables/latex"): os.makedirs(_d, exist_ok=True)
+for _d in ("tables","tables/latex"): os.makedirs(_d, exist_ok=True)
 import pandas as pd, numpy as np
-import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 from amte import GRID
 rng=np.random.default_rng(7)
 x=np.array(GRID)
@@ -57,24 +58,3 @@ for nm,f in [("adult_r1","results/adult_sweep.csv"),("adult_r2","results/adult_r
                              theta_at_best=ok.loc[ok.f1.idxmax(),"theta"] if len(ok) else np.nan,baseline=round(base,3)))
 P=pd.DataFrame(rows); P.to_csv("tables/pareto.csv",index=False)
 print(P.pivot_table(index=["dataset","Rmax"],columns="technique",values="best_f1").to_string())
-# Figures
-col={"GEN":"tab:blue","KANON":"tab:green","PERT":"tab:orange","RCR":"tab:red"}
-fig,ax=plt.subplots(1,3,figsize=(15,4))
-for a,nm,tt in zip(ax,["adult_r1","adult_r2","heart"],["Adult – QIs only","Adult – QIs + predictive attributes","Heart disease (n=302)"]):
-    for te in curves[nm].columns: a.plot(x,curves[nm][te],label=te,color=col[te],marker="o",ms=3)
-    a.set_title(tt); a.set_xlabel("Masking intensity θ"); a.set_ylabel("Weighted F1"); a.set_ylim(0.65,0.88); a.grid(alpha=.3)
-ax[0].legend(); plt.tight_layout(); plt.savefig("figures/fig_utility.png",dpi=200); plt.close()
-fig,ax=plt.subplots(1,3,figsize=(15,4))
-for a,nm,f,tt in zip(ax,["adult_r1","adult_r2","heart"],["results/adult_sweep.csv","results/adult_r2_sweep.csv","results/heart_sweep.csv"],["Adult – QIs only","Adult – QIs + predictive","Heart disease"]):
-    d=pd.read_csv(f); d=d[d.technique!="EXACT"].groupby(["technique","theta"])[["f1","risk"]].mean().reset_index()
-    for te,gg in d.groupby("technique"): a.plot(gg.risk,gg.f1,label=te,color=col[te],marker="o",ms=3,ls="-")
-    a.set_xlabel("Linkage risk (lower = more private)"); a.set_ylabel("Weighted F1"); a.set_title(tt); a.set_ylim(0.65,0.88); a.grid(alpha=.3)
-ax[0].legend(); plt.tight_layout(); plt.savefig("figures/fig_frontier.png",dpi=200); plt.close()
-fig,a=plt.subplots(1,2,figsize=(10,4))
-g=curves["twitter"]
-for arm in g.columns: a[0].plot(x,g[arm],label=arm,marker="o",ms=3)
-a[0].set_xlabel("Masking intensity θ"); a[0].set_ylabel("Weighted F1"); a[0].legend(); a[0].grid(alpha=.3); a[0].set_title("Twitter – utility vs θ")
-tx=t.groupby(["arm","theta"])[["f1","exposure"]].mean().reset_index()
-for arm,gg in tx.groupby("arm"): a[1].plot(gg.exposure,gg.f1,label=arm,marker="o",ms=3)
-a[1].set_xlabel("Identifier exposure (fraction of identifier tokens unmasked)"); a[1].set_ylabel("Weighted F1"); a[1].grid(alpha=.3); a[1].set_title("Twitter – utility vs exposure")
-plt.tight_layout(); plt.savefig("figures/fig_twitter.png",dpi=200)
