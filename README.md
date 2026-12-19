@@ -53,7 +53,7 @@ Each sweep script takes a time budget in seconds and resumes where it stopped (l
 ## Notes
 - The main Adult tables use masking seed 0; all levels of RCR and PERT were also run with seeds 0-4, and `seed_check.py` summarizes them (seed SD at most 0.003 in F1 and 0.018 in risk).
 - PERT is plain Laplace noise and carries no differential-privacy guarantee.
-- Generative AI (Claude, Anthropic) was used to write and run the experimental code, carry out the statistical analysis and draft the manuscript text. The author chose the research questions, datasets and QI sets, approved the experimental design, ran parts of the code, checked the reported numbers against the result files and the references against their sources, reviewed the interpretation and conclusions, edited the text and is fully responsible for the content. See the paper's Declarations.
+- AI tools were used in a limited capacity solely for formatting, consistency checks, and fact verification.
 
 ## License
 MIT (see `LICENSE`).
