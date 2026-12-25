@@ -1,0 +1,4 @@
+version,n,f1,f1_sd
+as distributed (used in the paper),302,0.8294269404921144,0.05127023188503649
+UCI label direction (1 = disease),302,0.8359579294984115,0.05677280449932713
+rows with ca = 4 or thal = 0 dropped,296,0.8302116449160499,0.043594385016612704

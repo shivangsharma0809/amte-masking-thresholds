@@ -1,0 +1,50 @@
+Update for https://github.com/shivangsharma0809/amte-masking-thresholds
+Made against commit 5639b25 (19 December 2026). Nothing has been pushed for you.
+
+WHAT IS IN HERE
+  README.md                 new rows and run lines, privacy note, sources of the heart and tweet data,
+                            how fnlwgt is treated, how to compute a sweep again, what ties change on
+                            other processors, AI statement
+  rule_aware_attack.py      new: the attack that knows the masking rule, for all four techniques
+                            (paper Sects. 3.2 and 5.2, Table 3, Fig. 2)
+  paper_figures.py          new: draws Figs. 1-3 as printed, from the result files
+  gen_cliff_ablation.py     new: what causes the GEN cliff (paper Sect. 5.1)
+  heart_checks.py           new: labels and missing codes of the heart file (paper Sect. 4.1)
+  data_facts.py             new: counts quoted in paper Sect. 4.1
+  kanon_tie_check.py        new: how much the k-anonymity results depend on ties (paper Sect. 6)
+  reference_scores.py       first comment line only (wrong table number)
+  supf_robustness.py        first comment line only (wrong table number)
+  results/, tables/, figures_print/   output of the six new scripts
+  camera-ready.patch        the same changes as one patch (needed only for option B)
+No existing result file and no code that produced your results is changed.
+This package replaces all earlier ones.
+
+OPTION A: IN THE BROWSER
+  1. Open the repository on GitHub and choose Add file > Upload files.
+  2. Drag in README.md, the eight .py files and the three folders (not this text and not the patch).
+  3. Commit with a message such as "Camera-ready update".
+
+OPTION B: WITH GIT
+  git apply camera-ready.patch
+  git add README.md *.py results tables figures_print
+  git commit -m "Camera-ready update"
+  git push
+
+BEFORE YOU COMMIT
+  - Run the new scripts once yourself. The files in results/ and tables/ should equal those in this package. The figures
+    show the same points, but their letters can shift slightly with another font or another build of Matplotlib:
+        python data_facts.py              about 10 seconds
+        python heart_checks.py            a few seconds
+        python gen_cliff_ablation.py      about 5 minutes
+        python rule_aware_attack.py       about 10 minutes
+        python kanon_tie_check.py         about 15 minutes
+        python paper_figures.py           a few seconds
+    On a processor without AVX2 (for example an Apple chip), the k-anonymity rows of rule_aware_attack.csv can differ
+    slightly. README.md explains this under "Notes". In that case, keep the files of this package.
+  - Read the AI line under "Notes" in README.md. It says the same as the paper and replaces the old line, which said
+    that AI was used only for formatting, consistency checks and fact verification.
+
+BEFORE YOU SUBMIT THE PAPER
+  - Commit this update first. The paper says that code, results and figure scripts are available here, and Table 3,
+    Fig. 2 and Sect. 5 rest on the new scripts.
+  - Optional: create a release (for example "icicta-2026"), so that readers find the state that belongs to the paper.

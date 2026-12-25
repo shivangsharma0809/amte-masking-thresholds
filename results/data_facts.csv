@@ -1,0 +1,11 @@
+data,quantity,value
+Adult,records,48842
+Adult,records with at least one ?,3620
+Adult,"input features (education-num dropped, ? kept as a category)",107
+Adult,"records whose fnlwgt value occurs once, percent",37.5
+Twitter,tweets,14640
+Twitter,repeated tweet IDs,155
+Twitter,tokens,258446
+Twitter,identifier-like tokens,24755
+Twitter,"identifier-like tokens, percent of all tokens",9.6
+Twitter,"airline handles, percent of identifier-like tokens",59.7

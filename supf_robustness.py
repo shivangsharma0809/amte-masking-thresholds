@@ -1,4 +1,4 @@
-"""Robustness check for the sup-F knee test (Table 3).
+"""Robustness check for the sup-F knee test (paper Sect. 3.3 and Table 2).
 Replaces the homoskedastic Monte-Carlo null with a per-curve heteroskedastic null in
 which the noise at each intensity level has standard deviation proportional to the
 saved fold SD at that level (column f1_sd, averaged over seeds). sup-F is invariant to

@@ -1,4 +1,4 @@
-"""Reference scores for Table 2 / Table 4.1: unmasked F1, F1 with all QIs removed
+"""Reference scores for Table 1 of the paper (thesis Table 4.1): unmasked F1, F1 with all QIs removed
 ("trivial sanitization"), and the majority-class floor. Same model and CV as amte.py.
 Writes results/reference_scores.csv. Run from the repository root after placing data/ files."""
 import os, numpy as np, pandas as pd
