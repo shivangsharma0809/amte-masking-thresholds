@@ -80,7 +80,7 @@ open("tables/latex/pareto.tex","w").write("\n".join(L))
 # five-seed check (written by seed_check.py)
 if all(os.path.exists(f"tables/seed_summary_{g}.csv") for g in "AB"):
     S=pd.concat([pd.read_csv(f"tables/seed_summary_{g}.csv") for g in "AB"])
-    L=["\\begin{table}[htbp]\\centering\\small","\\caption{Five-seed robustness check on Adult (masking seeds 0--4 for the random techniques; GEN and KANON are deterministic). Entries are mean $\\pm$ SD across seeds. Fold SD within a run is at most 0.005.}\\label{tab:seeds}",
+    L=["\\begin{table}[htbp]\\centering\\small","\\caption{Five-seed robustness check on Adult (masking seeds 0--4 for the random techniques; GEN and KANON are deterministic). Entries are mean $\\pm$ SD across seeds. Fold SD within a run is at most 0.0061.}\\label{tab:seeds}",
        "\\begin{tabular}{llrcc}\\toprule","Regime & Technique & $\\theta$ & Weighted F1 & Linkage risk\\\\\\midrule"]
     for r in S.itertuples():
         L.append(f"{r.regime} & {r.technique} & {r.theta:.2f} & {r.f1_mean:.3f} $\\pm$ {r.f1_sd:.3f} & {r.risk_mean:.3f} $\\pm$ {r.risk_sd:.3f}\\\\")

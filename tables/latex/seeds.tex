@@ -1,0 +1,21 @@
+\begin{table}[htbp]\centering\small
+\caption{Five-seed robustness check on Adult (masking seeds 0--4 for the random techniques; GEN and KANON are deterministic). Entries are mean $\pm$ SD across seeds. Fold SD within a run is at most 0.0061.}\label{tab:seeds}
+\begin{tabular}{llrcc}\toprule
+Regime & Technique & $\theta$ & Weighted F1 & Linkage risk\\\midrule
+A & RCR & 0.20 & 0.840 $\pm$ 0.001 & 0.205 $\pm$ 0.010\\
+A & RCR & 0.50 & 0.824 $\pm$ 0.001 & 0.023 $\pm$ 0.007\\
+A & RCR & 0.80 & 0.806 $\pm$ 0.001 & 0.000 $\pm$ 0.001\\
+A & RCR & 0.95 & 0.803 $\pm$ 0.002 & 0.000 $\pm$ 0.000\\
+A & PERT & 0.20 & 0.851 $\pm$ 0.001 & 0.268 $\pm$ 0.017\\
+A & PERT & 0.50 & 0.847 $\pm$ 0.001 & 0.158 $\pm$ 0.009\\
+A & PERT & 0.80 & 0.846 $\pm$ 0.000 & 0.123 $\pm$ 0.008\\
+A & PERT & 0.95 & 0.845 $\pm$ 0.001 & 0.109 $\pm$ 0.010\\
+B & RCR & 0.20 & 0.817 $\pm$ 0.002 & 0.194 $\pm$ 0.012\\
+B & RCR & 0.50 & 0.755 $\pm$ 0.002 & 0.020 $\pm$ 0.008\\
+B & RCR & 0.80 & 0.701 $\pm$ 0.000 & 0.001 $\pm$ 0.001\\
+B & RCR & 0.95 & 0.700 $\pm$ 0.000 & 0.000 $\pm$ 0.000\\
+B & PERT & 0.20 & 0.846 $\pm$ 0.000 & 0.520 $\pm$ 0.007\\
+B & PERT & 0.50 & 0.833 $\pm$ 0.001 & 0.368 $\pm$ 0.008\\
+B & PERT & 0.80 & 0.828 $\pm$ 0.002 & 0.314 $\pm$ 0.010\\
+B & PERT & 0.95 & 0.827 $\pm$ 0.000 & 0.293 $\pm$ 0.017\\
+\bottomrule\end{tabular}\end{table}
